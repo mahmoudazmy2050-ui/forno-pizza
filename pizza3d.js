@@ -222,7 +222,7 @@ function pizzaTexture(size, opts) {
     scene.add(back);
 
     // البيتزا
-    const pizza = buildPizzaMesh(1.72, photoPizzaTexture('img-j-hero.jpg', 1024));
+    const pizza = buildPizzaMesh(1.72, photoPizzaTexture('img-n-hero.webp', 1024));
     pizza.rotation.x = 0.12;
     pizza.position.y = -0.15;
     scene.add(pizza);
@@ -618,7 +618,7 @@ function pizzaTexture(size, opts) {
     scene.add(peel);
 
     // البيتزا
-    const pizza = buildPizzaMesh(1.62, photoPizzaTexture('img-j-hero.jpg', 1024));
+    const pizza = buildPizzaMesh(1.62, photoPizzaTexture('img-n-hero.webp', 1024));
     pizza.position.y = -.02;
     scene.add(pizza);
 
