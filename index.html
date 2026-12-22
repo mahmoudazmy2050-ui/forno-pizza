@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<script>window.onerror=function(m,src,l,c,e){document.title="ERR:: "+m+" @ "+(src||"").split("/").pop()+":"+l;};window.addEventListener("unhandledrejection",function(ev){document.title="REJ:: "+ev.reason;});</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>فورنو بيتزا — بيتزا نابولي من الفرن على طول | إسكندرية</title>
+<meta name="description" content="فورنو بيتزا — بيتزا نابولي في العطارين، إسكندرية. عجينة بتخمر ٧٢ ساعة، فرن على ٤٥٠ درجة، و٩٠ ثانية في النار. من ١٠:٣٠ الصبح لـ٣ الفجر.">
+<meta name="theme-color" content="#0B0907">
+<meta property="og:title" content="فورنو بيتزا — بيتزا نابولي من الفرن على طول">
+<meta property="og:description" content="عجينة ٧٢ ساعة · فرن ٤٥٠° · ٩٠ ثانية في النار. العطارين، إسكندرية.">
+<meta property="og:type" content="restaurant">
+<meta property="og:image" content="pizza-close.jpg">
+<link rel="preload" href="Lalezar-arabic-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="Almarai-arabic-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B0907'/%3E%3Cpath d='M32 12 54 50H10z' fill='%23FF4A1C'/%3E%3Ccircle cx='32' cy='34' r='3.4' fill='%230B0907'/%3E%3Ccircle cx='24' cy='43' r='2.8' fill='%230B0907'/%3E%3Ccircle cx='40' cy='43' r='2.8' fill='%230B0907'/%3E%3C/svg%3E">
+</head>
+<body>
+
+<!-- ============ شاشة التحميل ============ -->
+<div class="loader" id="loader">
+  <div class="loader__inner">
+    <div class="loader__word" aria-hidden="true">FORNO</div>
+    <div class="loader__sub">بيتزا نابولي · إسكندرية</div>
+    <div class="loader__bar"><i></i></div>
+    <div class="loader__count"><span id="loadCount">0</span><small>%</small></div>
+  </div>
+  <div class="loader__curtain"></div>
+</div>
+
+<div class="grain" aria-hidden="true"></div>
+<div class="cursor" id="cursor" aria-hidden="true"><i class="cursor__dot"></i><i class="cursor__ring"></i></div>
+<div class="scrollbar" aria-hidden="true"><i id="scrollbarFill"></i></div>
+
+<!-- ============ الهيدر ============ -->
+<header class="nav" id="nav">
+  <a class="nav__logo" href="#top" data-cursor="link" aria-label="فورنو بيتزا">
+    <svg viewBox="0 0 120 34" class="nav__mark" aria-hidden="true">
+      <text x="0" y="26" class="nav__mark-text">FORNO</text>
+    </svg>
+    <span class="nav__logo-ar">فورنو بيتزا</span>
+  </a>
+
+  <nav class="nav__links" aria-label="القائمة">
+    <a href="#story" data-cursor="link">الحكاية</a>
+    <a href="#build" data-cursor="link">الفرن</a>
+    <a href="#maker" data-cursor="link">اعمل بيتزاك</a>
+    <a href="#menu" data-cursor="link">المنيو</a>
+    <a href="#place" data-cursor="link">المكان</a>
+  </nav>
+
+  <div class="nav__end">
+    <a class="nav__phone" href="tel:+201224636764" data-cursor="link">٠١٢٢ ٤٦٣ ٦٧٦٤</a>
+    <button class="btn btn--sm nav__cta" type="button" data-open-order data-cursor="link">
+      <span>اطلب</span>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </button>
+    <button class="nav__burger" id="burger" type="button" aria-label="فتح القائمة" aria-expanded="false">
+      <i></i><i></i>
+    </button>
+  </div>
+</header>
+
+<!-- قائمة الموبايل -->
+<div class="drawer" id="drawer" aria-hidden="true">
+  <nav class="drawer__links">
+    <a href="#story"><span>الحكاية</span><em>01</em></a>
+    <a href="#build"><span>الفرن</span><em>02</em></a>
+    <a href="#maker"><span>اعمل بيتزاك</span><em>03</em></a>
+    <a href="#menu"><span>المنيو</span><em>04</em></a>
+    <a href="#crowd"><span>الطابور</span><em>05</em></a>
+    <a href="#place"><span>المكان</span><em>06</em></a>
+  </nav>
+  <div class="drawer__foot">
+    <a href="tel:+201224636764">٠١٢٢ ٤٦٣ ٦٧٦٤</a>
+    <p>العطارين · إسكندرية · لـ٣ الفجر</p>
+  </div>
+</div>
+
+<main id="main">
+
+  <!-- ============ 01 الهيرو ============ -->
+  <section class="hero" id="top">
+    <canvas id="heroCanvas" class="hero__canvas"></canvas>
+    <div class="hero__vignette" aria-hidden="true"></div>
+
+    <div class="hero__side" aria-hidden="true">
+      <span>NAPOLI</span><i></i><span>ALESSANDRIA</span><i></i><span>FORNO</span>
+    </div>
+
+    <div class="hero__content">
+     <div class="hero__inner">
+      <p class="hero__kicker" data-hero-fade>
+        <i class="dot"></i> فرن حطب · العطارين · إسكندرية
+      </p>
+
+      <h1 class="hero__title">
+        <span class="hero__line"><span data-hero-word>بيتزا</span></span>
+        <span class="hero__line hero__line--accent"><span data-hero-word>نابولي</span></span>
+      </h1>
+
+      <div class="hero__bottom">
+        <p class="hero__sub" data-hero-fade>
+          عجينة بتستنى ٧٢ ساعة، فرن على ٤٥٠ درجة،<br>
+          و٩٠ ثانية بس بين النار وطبقك.
+        </p>
+        <div class="hero__actions" data-hero-fade>
+          <button class="btn btn--primary" type="button" data-open-order data-cursor="link">
+            <span>اطلب دلوقتي</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </button>
+          <a class="btn btn--ghost" href="#menu" data-cursor="link">شوف المنيو</a>
+        </div>
+      </div>
+     </div>
+    </div>
+
+    <div class="hero__strip">
+      <div class="hero__strip-item"><b>٣١١ ألف</b><span>متابع على فيسبوك</span></div>
+      <div class="hero__strip-item"><b>١.٩ مليون</b><span>مشاهدة لريل واحد</span></div>
+      <div class="hero__strip-item"><b>٣ الفجر</b><span>آخر بيتزا بتطلع</span></div>
+    </div>
+
+    <a class="hero__scroll" href="#facts" aria-label="انزل تحت">
+      <span>انزل</span>
+      <i></i>
+    </a>
+  </section>
+
+  <!-- ============ 02 الأرقام ============ -->
+  <section class="facts" id="facts">
+    <div class="facts__grid">
+      <div class="fact" data-reveal>
+        <div class="fact__num"><span data-count="450">0</span><small>°</small></div>
+        <h3>حرارة الفرن</h3>
+        <p>حطب بس. اللهب بيلف البيتزا في نص دقيقة.</p>
+      </div>
+      <div class="fact" data-reveal>
+        <div class="fact__num"><span data-count="90">0</span><small>ث</small></div>
+        <h3>في النار</h3>
+        <p>أكتر من كده بتحرق، وأقل منها بتبقى عجين.</p>
+      </div>
+      <div class="fact" data-reveal>
+        <div class="fact__num"><span data-count="72">0</span><small>س</small></div>
+        <h3>تخمير العجينة</h3>
+        <p>تلات أيام بتستنى، عشان تطلع خفيفة من جوه ومقرمشة من بره.</p>
+      </div>
+      <div class="fact" data-reveal>
+        <div class="fact__num"><span data-count="16">0</span><small>س</small></div>
+        <h3>شغالين كل يوم</h3>
+        <p>من ١٠:٣٠ الصبح لـ٣ الفجر. كل يوم في الأسبوع.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 03 الحكاية ============ -->
+  <section class="story" id="story">
+    <div class="story__head">
+      <span class="label" data-reveal>01 — الحكاية</span>
+      <h2 class="h2" data-split>اسم الفُرن بقى اسم المكان</h2>
+    </div>
+
+    <div class="story__body">
+      <div class="story__text">
+        <p class="lead" data-reveal>
+          في نابولي، الفُرن مش حاجة على الحيطة. الفُرن هو المطبخ، هو الحكاية، هو المكان اللي الناس بتقف
+          قصاده تستنى دورها.
+        </p>
+        <p data-reveal>
+          فورنو بدأ من الفكرة دي: عجينة إيطالية بحق، تخمير طويل، صوص طماطم بسيط، وموتزاريلا بتسيح
+          من غير ما تفقد طعمها. مفيش حاجة زيادة عن اللزوم، ومفيش حاجة ناقصة.
+        </p>
+        <p data-reveal>
+          في العطارين بقى الفُرن على الشارع، والناس بقت بتعرف الطريق من ريحة الحطب قبل ما تشوف اللافتة.
+          وكل ما حد يقول «مش هتدوق زيها في مصر»، بنفتكر إن السر مش في حاجة غريبة… السر في الوقت.
+        </p>
+        <div class="story__sign" data-reveal>
+          <span class="story__sign-ar">فورنو</span>
+          <span class="story__sign-cap">فرن حطب · العطارين · إسكندرية</span>
+        </div>
+      </div>
+
+      <div class="story__media">
+        <figure class="story__img story__img--a" data-parallax="0.12">
+          <img src="pizza-close.jpg" alt="بيتزا مارغريتا نابولي طالعة من الفرن" loading="lazy">
+        </figure>
+        <figure class="story__img story__img--b" data-parallax="-0.06">
+          <img src="pizza-wood.jpg" alt="بيتزا نابولي على لوح خشب" loading="lazy">
+        </figure>
+        <div class="story__badge" data-rotate>
+          <svg viewBox="0 0 120 120" aria-hidden="true">
+            <defs><path id="circlePath" d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0"/></defs>
+            <text><textPath href="#circlePath">NAPOLI · FORNO · PIZZA · NAPOLI · FORNO · PIZZA · </textPath></text>
+          </svg>
+          <span>٤٥٠°</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 04 الفرن — سيكشن مثبّت ============ -->
+  <section class="build" id="build">
+    <div class="build__pin">
+      <canvas id="buildCanvas" class="build__canvas"></canvas>
+      <img class="build__photo" id="buildPhoto" src="pizza-wood.jpg" alt="" aria-hidden="true">
+
+      <div class="build__top">
+        <span class="label label--light">02 — من العجين للفرن</span>
+        <div class="build__temp"><b id="tempVal">0</b><small>°C</small></div>
+      </div>
+
+      <div class="build__copy">
+        <article class="build__step is-active" data-step="0">
+          <span class="build__step-no">01</span>
+          <h3>العجينة</h3>
+          <p>دقيق، مية، ملح وخميرة. تتلم ٧٢ ساعة قبل ما تشوف النار.</p>
+        </article>
+        <article class="build__step" data-step="1">
+          <span class="build__step-no">02</span>
+          <h3>الصوص</h3>
+          <p>طماطم بس، مطحونة وبتتقل على النار. مفيش سكر ومفيش حاجات محفوظة.</p>
+        </article>
+        <article class="build__step" data-step="2">
+          <span class="build__step-no">03</span>
+          <h3>الجبنة</h3>
+          <p>موتزاريلا بتتقطع بالإيد، بتسيح على البيتزا من غير ما تسيل منيها.</p>
+        </article>
+        <article class="build__step" data-step="3">
+          <span class="build__step-no">04</span>
+          <h3>النار</h3>
+          <p>٤٥٠ درجة، لهب بيلف الحرف. ٩٠ ثانية وبتطلع بالبقع السودة اللي بتعرف منها إنها حقيقية.</p>
+        </article>
+        <article class="build__step" data-step="4">
+          <span class="build__step-no">05</span>
+          <h3>الشريحة</h3>
+          <p>بتتقطع، وبتتسحب بالجبنة، وبتوصلك. أهو ده الفرق كله.</p>
+        </article>
+      </div>
+
+      <div class="build__rail" aria-hidden="true">
+        <i class="build__rail-fill"></i>
+        <span class="build__rail-dot" data-dot="0"></span>
+        <span class="build__rail-dot" data-dot="1"></span>
+        <span class="build__rail-dot" data-dot="2"></span>
+        <span class="build__rail-dot" data-dot="3"></span>
+        <span class="build__rail-dot" data-dot="4"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 05 اعمل بيتزاك — 3D ============ -->
+  <section class="maker" id="maker">
+    <div class="maker__head">
+      <span class="label" data-reveal>03 — جرّب بإيدك</span>
+      <h2 class="h2" data-split>اعمل بيتزاك قبل ما تطلبها</h2>
+      <p class="maker__hint" data-reveal>دوس على الإضافات، ولف البيتزا بالسحب. السعر بيتحرك معاك.</p>
+    </div>
+
+    <div class="maker__stage">
+      <div class="maker__viewport">
+        <canvas id="makerCanvas"></canvas>
+        <div class="maker__badge">اسحب<br>ولف</div>
+      </div>
+
+      <aside class="maker__panel">
+        <div class="maker__price">
+          <span>السعر</span>
+          <b><span id="makerPrice">110</span> <small>ج.م</small></b>
+        </div>
+
+        <div class="maker__toppings" id="toppings">
+          <button class="chip" type="button" data-topping="pepperoni" data-price="25" data-cursor="link">
+            <i class="chip__dot chip__dot--pep"></i><span>بيبروني</span><em>+٢٥</em>
+          </button>
+          <button class="chip" type="button" data-topping="mushroom" data-price="25" data-cursor="link">
+            <i class="chip__dot chip__dot--mush"></i><span>مشروم</span><em>+٢٥</em>
+          </button>
+          <button class="chip" type="button" data-topping="jalapeno" data-price="25" data-cursor="link">
+            <i class="chip__dot chip__dot--jala"></i><span>هاليبينو</span><em>+٢٥</em>
+          </button>
+          <button class="chip" type="button" data-topping="olive" data-price="25" data-cursor="link">
+            <i class="chip__dot chip__dot--olive"></i><span>زيتون</span><em>+٢٥</em>
+          </button>
+          <button class="chip" type="button" data-topping="basil" data-price="25" data-cursor="link">
+            <i class="chip__dot chip__dot--basil"></i><span>ريحان</span><em>+٢٥</em>
+          </button>
+          <button class="chip" type="button" data-topping="cheese" data-price="35" data-cursor="link">
+            <i class="chip__dot chip__dot--cheese"></i><span>جبنة زيادة</span><em>+٣٥</em>
+          </button>
+        </div>
+
+        <button class="btn btn--primary btn--wide" type="button" id="makerOrder" data-cursor="link">
+          <span>اطلب البيتزا دي</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </button>
+        <p class="maker__note">الأساس: مارغريتا نابولي ١١٠ ج.م · الإضافات من منيو الفرع.</p>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ============ 06 المنيو — كتاب ============ -->
+  <section class="menu" id="menu">
+    <div class="menu__head">
+      <span class="label" data-reveal>04 — المنيو</span>
+      <h2 class="h2" data-split>المنيو، صفحة صفحة</h2>
+      <p class="menu__hint" data-reveal>اسحب الصفحة أو دوس على السهم. الأسعار بالجنيه المصري.</p>
+    </div>
+
+    <div class="book" id="book">
+      <div class="book__spine" aria-hidden="true"></div>
+      <div class="book__pages" id="bookPages">
+
+        <article class="page is-current" data-page="0" aria-hidden="false">
+          <header class="page__head">
+            <span class="page__cat">البيتزا</span>
+            <span class="page__no">01 / 04</span>
+          </header>
+          <ul class="items">
+            <li class="item"><span class="item__name">كلاسيك<em>صوص فورنو وموتزاريلا</em></span><span class="item__price">110</span></li>
+            <li class="item"><span class="item__name">بيبيروني<em>بيبيروني وموتزاريلا</em></span><span class="item__price">145</span></li>
+            <li class="item"><span class="item__name">سويت أند هوت بيبيروني<em>بيبيروني حلو وحار</em></span><span class="item__price">150</span></li>
+            <li class="item"><span class="item__name">روكفورد<em>جبنة روكفورد</em></span><span class="item__price">145</span></li>
+            <li class="item"><span class="item__name">فراخ رانش<em>فراخ وصوص رانش</em></span><span class="item__price">145</span></li>
+            <li class="item"><span class="item__name">فراخ بيستو<em>فراخ وصوص بيستو</em></span><span class="item__price">150</span></li>
+          </ul>
+          <footer class="page__foot">فورنو بيتزا · العطارين</footer>
+        </article>
+
+        <article class="page" data-page="1" aria-hidden="true">
+          <header class="page__head">
+            <span class="page__cat">البيتزا</span>
+            <span class="page__no">02 / 04</span>
+          </header>
+          <ul class="items">
+            <li class="item"><span class="item__name">ترافلارا<em>مشروم، صوص ترافل، جبنة</em></span><span class="item__price">190</span></li>
+            <li class="item"><span class="item__name">سبيرد كافيار<em>صوص كافيار</em></span><span class="item__price">180</span></li>
+            <li class="item"><span class="item__name">مشكل جبنة<em>أربع أنواع جبنة</em></span><span class="item__price">180</span></li>
+            <li class="item"><span class="item__name">سجق رانش<em>سجق وصوص رانش</em></span><span class="item__price">160</span></li>
+            <li class="item"><span class="item__name">بيكون ومشروم<em>بيكون ومشروم</em></span><span class="item__price">150</span></li>
+            <li class="item"><span class="item__name">فراخ باربيكيو<em>فراخ وصوص باربيكيو</em></span><span class="item__price">150</span></li>
+          </ul>
+          <footer class="page__foot">إضافة جبنة بافلو موتزاريلا ٣٥ ج.م</footer>
+        </article>
+
+        <article class="page" data-page="2" aria-hidden="true">
+          <header class="page__head">
+            <span class="page__cat">إضافات</span>
+            <span class="page__no">03 / 04</span>
+          </header>
+          <ul class="items items--tight">
+            <li class="item"><span class="item__name">صوص كافيار</span><span class="item__price">50</span></li>
+            <li class="item"><span class="item__name">صوص ترافل</span><span class="item__price">40</span></li>
+            <li class="item"><span class="item__name">بارميزان</span><span class="item__price">35</span></li>
+            <li class="item"><span class="item__name">صوص بيستو</span><span class="item__price">30</span></li>
+            <li class="item"><span class="item__name">صوص رانش</span><span class="item__price">25</span></li>
+            <li class="item"><span class="item__name">صوص هوت هاني</span><span class="item__price">25</span></li>
+            <li class="item"><span class="item__name">صوص باربيكيو</span><span class="item__price">25</span></li>
+            <li class="item"><span class="item__name">بيبروني · سجق · فراخ · بيكون · هاليبينو</span><span class="item__price">25</span></li>
+          </ul>
+          <footer class="page__foot">الأسعار من آخر منيو متاح · بتتأكد في الفرع</footer>
+        </article>
+
+        <article class="page" data-page="3" aria-hidden="true">
+          <header class="page__head">
+            <span class="page__cat">حلويات ومشروبات</span>
+            <span class="page__no">04 / 04</span>
+          </header>
+          <ul class="items">
+            <li class="item"><span class="item__name">تيراميسو كلاسيك</span><span class="item__price">110</span></li>
+            <li class="item"><span class="item__name">تيراميسو بيستاشيو</span><span class="item__price">130</span></li>
+            <li class="item"><span class="item__name">تيراميسو نوتيلا</span><span class="item__price">130</span></li>
+            <li class="item"><span class="item__name">فرنش توست كلاسيك</span><span class="item__price">75</span></li>
+            <li class="item"><span class="item__name">فرنش توست نوتيلا</span><span class="item__price">90</span></li>
+            <li class="item"><span class="item__name">فرنش توست بيستاشيو</span><span class="item__price">90</span></li>
+            <li class="item"><span class="item__name">كولا · سبرايت</span><span class="item__price">30</span></li>
+          </ul>
+          <footer class="page__foot">الحلويات بتخلص بدري · اسأل قبل ما تيجي</footer>
+        </article>
+
+      </div>
+      <div class="book__shine" aria-hidden="true"></div>
+    </div>
+
+    <div class="book__nav">
+      <button class="book__btn" id="bookPrev" type="button" aria-label="الصفحة اللي فاتت" data-cursor="link">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+      </button>
+      <div class="book__dots" id="bookDots"></div>
+      <button class="book__btn" id="bookNext" type="button" aria-label="الصفحة اللي جاية" data-cursor="link">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+      </button>
+    </div>
+  </section>
+
+  <!-- ============ 07 الطابور ============ -->
+  <section class="crowd" id="crowd">
+    <div class="crowd__head">
+      <span class="label label--light" data-reveal>05 — الطابور</span>
+      <h2 class="h2 h2--light" data-split>الطابور بيقف لوحده</h2>
+    </div>
+
+    <div class="crowd__quotes">
+      <blockquote class="quote" data-reveal>
+        <p>«كل دول ايرو غاروا عشان الخواجة توب»</p>
+        <cite>ريل على صفحة فورنو · ٤.٥ ألف تفاعل</cite>
+      </blockquote>
+      <blockquote class="quote" data-reveal>
+        <p>«مينفعش يفوتك أحلى بيتزا نابولي في مصر»</p>
+        <cite>ريل على صفحة فورنو</cite>
+      </blockquote>
+      <blockquote class="quote" data-reveal>
+        <p>«مستنيينكم تيجوا تجربوا جديد فورنو بيتزا»</p>
+        <cite>كابشن من الصفحة</cite>
+      </blockquote>
+    </div>
+
+    <div class="crowd__stats">
+      <div class="crowd__stat" data-reveal><b>٣١١K</b><span>متابع</span></div>
+      <div class="crowd__stat" data-reveal><b>١.٩M</b><span>أعلى ريل</span></div>
+      <div class="crowd__stat" data-reveal><b>٣٢٥K</b><span>ريل تاني</span></div>
+      <div class="crowd__stat" data-reveal><b>٦٢.٨K</b><span>على إنستجرام</span></div>
+    </div>
+
+    <div class="crowd__media">
+      <figure class="crowd__img crowd__img--1" data-parallax="0.08">
+        <img src="forno-box.jpg" alt="بيتزا فورنو في علبتها" loading="lazy">
+      </figure>
+      <figure class="crowd__img crowd__img--2" data-parallax="-0.05">
+        <img src="pizza-pull.jpg" alt="جبنة بتتسحب من شريحة بيتزا" loading="lazy">
+      </figure>
+      <a class="crowd__link" href="https://www.facebook.com/profile.php?id=61585912312217" target="_blank" rel="noopener" data-cursor="link">
+        <span>شوف الريلز على فيسبوك</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+    </div>
+  </section>
+
+  <!-- ============ 08 المكان ============ -->
+  <section class="place" id="place">
+    <div class="place__head">
+      <span class="label" data-reveal>06 — المكان</span>
+      <h2 class="h2" data-split>العطارين، إسكندرية</h2>
+    </div>
+
+    <div class="place__grid">
+      <div class="place__info">
+        <div class="place__row" data-reveal>
+          <span class="place__k">العنوان</span>
+          <p class="place__v">٤٧ شارع النبي دانيال، المسلة،<br>العطارين، الإسكندرية</p>
+          <a class="place__link" href="https://www.google.com/maps/search/?api=1&query=%D9%81%D9%88%D8%B1%D9%86%D9%88+%D8%A8%D9%8A%D8%AA%D8%B2%D8%A7+%D8%A7%D9%84%D8%B9%D8%B7%D8%A7%D8%B1%D9%8A%D9%86+%D8%A7%D9%84%D8%A5%D8%B3%D9%83%D9%86%D8%AF%D8%B1%D9%8A%D8%A9" target="_blank" rel="noopener" data-cursor="link">افتح الخريطة ↗</a>
+        </div>
+
+        <div class="place__row" data-reveal>
+          <span class="place__k">المواعيد</span>
+          <p class="place__v">كل يوم · من ١٠:٣٠ الصبح لـ٣ الفجر</p>
+          <span class="place__status" id="openStatus"><i></i><span>بيتحسب…</span></span>
+        </div>
+
+        <div class="place__row" data-reveal>
+          <span class="place__k">التليفون</span>
+          <p class="place__v"><a href="tel:+201224636764" data-cursor="link">٠١٢٢ ٤٦٣ ٦٧٦٤</a></p>
+          <a class="place__link" href="https://wa.me/201224636764" target="_blank" rel="noopener" data-cursor="link">واتساب ↗</a>
+        </div>
+
+        <div class="place__row" data-reveal>
+          <span class="place__k">تابعنا</span>
+          <p class="place__v place__socials">
+            <a href="https://www.facebook.com/profile.php?id=61585912312217" target="_blank" rel="noopener" data-cursor="link">فيسبوك</a>
+            <a href="https://www.instagram.com/forno.pizza1/" target="_blank" rel="noopener" data-cursor="link">إنستجرام</a>
+          </p>
+        </div>
+      </div>
+
+      <div class="place__hours" data-reveal>
+        <h3>الفرن شغال</h3>
+        <ul class="hours" id="hoursList">
+          <li data-day="0"><span>الحد</span><i></i><em>١٠:٣٠ – ٣:٠٠</em></li>
+          <li data-day="1"><span>الاتنين</span><i></i><em>١٠:٣٠ – ٣:٠٠</em></li>
+          <li data-day="2"><span>التلات</span><i></i><em>١٠:٣٠ – ٣:٠٠</em></li>
+          <li data-day="3"><span>الأربع</span><i></i><em>١٠:٣٠ – ٣:٠٠</em></li>
+          <li data-day="4"><span>الخميس</span><i></i><em>١٠:٣٠ – ٣:٠٠</em></li>
+          <li data-day="5"><span>الجمعة</span><i></i><em>١٠:٣٠ – ٣:٠٠</em></li>
+          <li data-day="6"><span>السبت</span><i></i><em>١٠:٣٠ – ٣:٠٠</em></li>
+        </ul>
+        <p class="place__fine">أوقات الفرن بتتغير في المناسبات · اتصل قبل ما تيجي في العيد</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 09 اطلب ============ -->
+  <section class="order" id="order">
+    <div class="order__glow" aria-hidden="true"></div>
+    <div class="order__inner">
+      <span class="label label--light" data-reveal>جاهز؟</span>
+      <h2 class="order__title" data-split>الفرن واقف مستنيك</h2>
+      <p class="order__sub" data-reveal>اطلب بالتليفون أو واتساب، أو تعالى خدها من الفرن سخنة.</p>
+      <div class="order__actions" data-reveal>
+        <a class="btn btn--primary btn--lg" href="tel:+201224636764" data-cursor="link">
+          <span>اتصل بالفرع</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a class="btn btn--ghost btn--lg" href="https://wa.me/201224636764" target="_blank" rel="noopener" data-cursor="link">واتساب</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ============ الفوتر ============ -->
+<footer class="foot">
+  <div class="foot__top">
+    <div class="foot__brand">
+      <span class="foot__word">FORNO</span>
+      <p>بيتزا نابولي · فرن حطب<br>العطارين، إسكندرية</p>
+    </div>
+    <nav class="foot__nav">
+      <a href="#story">الحكاية</a>
+      <a href="#build">الفرن</a>
+      <a href="#maker">اعمل بيتزاك</a>
+      <a href="#menu">المنيو</a>
+      <a href="#place">المكان</a>
+    </nav>
+    <div class="foot__contact">
+      <a href="tel:+201224636764">٠١٢٢ ٤٦٣ ٦٧٦٤</a>
+      <a href="https://www.facebook.com/profile.php?id=61585912312217" target="_blank" rel="noopener">فيسبوك</a>
+      <a href="https://www.instagram.com/forno.pizza1/" target="_blank" rel="noopener">إنستجرام</a>
+    </div>
+  </div>
+  <div class="foot__bottom">
+    <span>© <span id="year">2026</span> فورنو بيتزا</span>
+    <span class="foot__note">نموذج موقع تجريبي · الأسعار والمواعيد من آخر منيو متاح</span>
+    <a href="#top" class="foot__up" data-cursor="link">فوق ↑</a>
+  </div>
+</footer>
+
+<!-- ============ شيت الطلب ============ -->
+<div class="sheet" id="orderSheet" aria-hidden="true">
+  <div class="sheet__bg" data-close-order></div>
+  <div class="sheet__panel" role="dialog" aria-modal="true" aria-label="اطلب من فورنو">
+    <button class="sheet__close" type="button" data-close-order aria-label="اقفل">✕</button>
+    <span class="label">اطلب</span>
+    <h3 class="sheet__title">الفرن على ٤٥٠°</h3>
+    <p class="sheet__text" id="sheetText">اتصل بينا أو ابعت على واتساب، وقولنا عايز إيه. بنجهز في ١٥ دقيقة.</p>
+    <ul class="sheet__list" id="sheetList"></ul>
+    <div class="sheet__actions">
+      <a class="btn btn--primary" href="tel:+201224636764" id="sheetCall"><span>اتصل</span></a>
+      <a class="btn btn--ghost" href="https://wa.me/201224636764" target="_blank" rel="noopener" id="sheetWa">واتساب</a>
+    </div>
+    <p class="sheet__fine">الطلب بالتليفون أو واتساب · مفيش دفع أونلاين</p>
+  </div>
+</div>
+
+<script src="gsap.min.js"></script>
+<script src="ScrollTrigger.min.js"></script>
+<script src="lenis.min.js"></script>
+<script src="three.min.js"></script>
+<script src="pizza3d.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
