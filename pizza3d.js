@@ -128,7 +128,7 @@ function pizzaTexture(size, opts) {
       // حافة غامقة خفيفة
       const vg = g.createRadialGradient(size / 2, size / 2, size * .40, size / 2, size / 2, size / 2);
       vg.addColorStop(0, 'rgba(0,0,0,0)');
-      vg.addColorStop(1, 'rgba(40,20,8,.35)');
+      vg.addColorStop(1, 'rgba(40,20,8,.16)');
       g.fillStyle = vg;
       g.beginPath(); g.arc(size / 2, size / 2, size / 2, 0, Math.PI * 2); g.fill();
       tex.needsUpdate = true;
@@ -571,8 +571,8 @@ function pizzaTexture(size, opts) {
     if (THREE.sRGBEncoding) renderer.outputEncoding = THREE.sRGBEncoding;
 
     const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(38, 1, .1, 100);
-    camera.position.set(0, 3.55, 3.5);
+    const camera = new THREE.PerspectiveCamera(36, 1, .1, 100);
+    camera.position.set(0, 4.15, 4.35);
     camera.lookAt(0, 0, 0);
 
     scene.add(new THREE.AmbientLight(0x4a3222, 1.25));
