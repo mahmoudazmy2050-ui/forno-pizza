@@ -333,7 +333,7 @@
           return '<li><span>' + name + '</span><span>+' + toAr(p) + '</span></li>';
         });
         list.innerHTML = '<li><span>مارغريتا نابولي</span><span>' + toAr(basePrice) + '</span></li>' + rows.join('') +
-          '<li><span><b>الإجمالي</b></span><span><b>' + toAr(price) + ' ج.م</b></span></li>';
+          '<li><span><b>الإجمالي التقديري</b></span><span><b>' + toAr(price) + ' ج.م</b></span></li>';
       }
     };
 
@@ -443,7 +443,7 @@
     document.body.classList.add('is-locked');
     if (lenis) lenis.stop();
     const txt = $('#sheetText');
-    if (txt && fill) txt.textContent = 'دي البيتزا اللي عملتها. ابعتلنا التفاصيل على واتساب أو اتصل، ونجهزها لك في ١٥ دقيقة.';
+    if (txt && fill) txt.textContent = 'دي فاتورة تقديرية للبيتزا اللي عملتها في النموذج. الطلب مش بيتبعت للمطعم — اطلب من صفحة المطعم الرسمية.';
   }
   function closeSheet() {
     if (!sheet) return;
