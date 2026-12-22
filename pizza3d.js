@@ -116,7 +116,7 @@ function pizzaTexture(size, opts) {
     const img = new Image();
     img.crossOrigin = 'anonymous';
     img.onload = function () {
-      const S = Math.min(img.width, img.height);
+      const S = Math.min(img.width, img.height) * 0.84;
       const sx = (img.width - S) / 2;
       const sy = (img.height - S) / 2;
       g.clearRect(0, 0, size, size);
@@ -222,16 +222,16 @@ function pizzaTexture(size, opts) {
     scene.add(back);
 
     // البيتزا
-    const pizza = buildPizzaMesh(1.72, photoPizzaTexture('pizza-wood (4).jpg', 1024));
+    const pizza = buildPizzaMesh(1.72, photoPizzaTexture('img-j-hero.jpg', 1024));
     pizza.rotation.x = 0.12;
     pizza.position.y = -0.15;
     scene.add(pizza);
 
     // توبينج بسيط فوق السطح (بيبروني)
     const pepMat = new THREE.MeshStandardMaterial({ color: 0xa8281c, roughness: .6 });
-    for (let i = 0; i < 9; i++) {
+    for (let i = 0; i < 7; i++) {
       const a = Math.random() * Math.PI * 2, d = Math.random() * 1.05;
-      const pep = new THREE.Mesh(new THREE.CylinderGeometry(.115, .115, .035, 20), pepMat);
+      const pep = new THREE.Mesh(new THREE.CylinderGeometry(.092, .092, .03, 18), pepMat);
       pep.position.set(Math.cos(a) * d, .085, Math.sin(a) * d);
       pizza.add(pep);
     }
@@ -618,7 +618,7 @@ function pizzaTexture(size, opts) {
     scene.add(peel);
 
     // البيتزا
-    const pizza = buildPizzaMesh(1.62, photoPizzaTexture('pizza-wood (4).jpg', 1024));
+    const pizza = buildPizzaMesh(1.62, photoPizzaTexture('img-j-hero.jpg', 1024));
     pizza.position.y = -.02;
     scene.add(pizza);
 
