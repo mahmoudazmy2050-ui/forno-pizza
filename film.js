@@ -171,6 +171,22 @@
     stack.style.setProperty('--heat', smooth(0.5, 0.95, q).toFixed(3));
   }
 
+  /* سكشن «من العجين للفرن»: تقدّم مستقل عن app.js */
+  var buildSec = document.getElementById('build');
+  function buildMeasure() {
+    if (!buildSec) return;
+    var top = buildSec.offsetTop;
+    var total = buildSec.offsetHeight - window.innerHeight;
+    var p = total > 0 ? (window.pageYOffset - top) / total : 0;
+    build(clamp(p, 0, 1));
+  }
+  if (buildSec && !reduce) {
+    window.addEventListener('scroll', buildMeasure, { passive: true });
+    window.addEventListener('resize', buildMeasure);
+    setTimeout(buildMeasure, 400);
+    setTimeout(buildMeasure, 1500);
+  }
+
   window.__FILM = { get ready() { return ready; }, get dur() { return duration; }, get cur() { return cur; }, get target() { return target; }, get lastSeek() { return lastSeek; } };
   window.FORNO_FILM = { build: build, hero: render };
   build(0);
