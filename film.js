@@ -163,9 +163,9 @@
 
     if (layers.cheese) { layers.cheese.style.opacity = '0'; }
 
-    var t = smooth(0.44, 0.74, q);
+    var t = smooth(0.56, 0.74, q);
     layers.top.style.opacity = t.toFixed(3);
-    layers.top.style.transform = 'scale(' + (1.06 - 0.06 * t).toFixed(4) + ') rotate(' + ((1 - t) * 4).toFixed(2) + 'deg)';
+    layers.top.style.transform = 'scale(' + (1.00 - 0.06 * t).toFixed(4) + ') rotate(' + ((1 - t) * 4).toFixed(2) + 'deg)';
 
     stack.style.filter = 'brightness(' + (0.82 + 0.18 * smooth(0.55, 0.95, q)).toFixed(3) + ') saturate(' + (1 + 0.12 * q).toFixed(3) + ')';
     stack.style.setProperty('--heat', smooth(0.5, 0.95, q).toFixed(3));
