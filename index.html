@@ -14,6 +14,7 @@
 <link rel="stylesheet" href="fonts.css">
 <link rel="stylesheet" href="style.css">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B0907'/%3E%3Cpath d='M32 12 54 50H10z' fill='%23FF4A1C'/%3E%3Ccircle cx='32' cy='34' r='3.4' fill='%230B0907'/%3E%3Ccircle cx='24' cy='43' r='2.8' fill='%230B0907'/%3E%3Ccircle cx='40' cy='43' r='2.8' fill='%230B0907'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="film.css">
 </head>
 <body>
 
@@ -80,9 +81,19 @@
 <main id="main">
 
   <!-- ============ 01 الهيرو ============ -->
-  <section class="hero" id="top">
-    <canvas id="heroCanvas" class="hero__canvas"></canvas>
-    <div class="hero__vignette" aria-hidden="true"></div>
+  <section class="hero hero--film" id="top">
+   <div class="hero__film" id="heroFilm">
+
+    <div class="film__stage" id="filmStage">
+      <video id="filmVideo" class="film__video" src="film.mp4" poster="film-poster.webp"
+             muted playsinline preload="auto" disablepictureinpicture aria-hidden="true"></video>
+    </div>
+
+    <div class="film__scrim" aria-hidden="true"></div>
+    <div class="film__grain" aria-hidden="true"></div>
+    <div class="film__vig" aria-hidden="true"></div>
+    <div class="film__bar film__bar--top" aria-hidden="true"></div>
+    <div class="film__bar film__bar--bot" aria-hidden="true"></div>
 
     <div class="hero__side" aria-hidden="true">
       <span>NAPOLI</span><i></i><span>ALESSANDRIA</span><i></i><span>FORNO</span>
@@ -122,6 +133,19 @@
      </div>
     </div>
 
+    <div class="film__cap" id="filmCap">
+      <b id="filmCapT">العجين</b>
+      <span id="filmCapS">كورة عجين بتستنى ٧٢ ساعة قبل ما تشوف النار</span>
+    </div>
+
+    <div class="film__end" id="filmEnd">
+      <a class="btn btn--primary" href="https://www.facebook.com/profile.php?id=61585912312217" target="_blank" rel="noopener">
+        <span>اطلب في المطعم</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+      <a class="btn btn--ghost" href="#menu">شوف المنيو</a>
+    </div>
+
     <div class="hero__strip">
       <div class="hero__strip-item"><b>٣١١ ألف</b><span>متابع على فيسبوك</span></div>
       <div class="hero__strip-item"><b>١.٩ مليون</b><span>مشاهدة لريل واحد</span></div>
@@ -132,6 +156,15 @@
       <span>انزل</span>
       <i></i>
     </a>
+
+    <div class="film__progress"><i id="filmBar"></i></div>
+    <div class="film__hud">
+      <div class="film__tc"><i></i><span id="filmTC">00:00</span></div>
+      <div class="film__count"><b id="filmNum">١</b><span>/ ٨</span></div>
+      <div class="film__credit">لقطات مرخّصة من مطبخ بيتزا (Mixkit) — مش من مطبخ المطعم</div>
+    </div>
+
+   </div>
   </section>
 
   <!-- ============ 02 الأرقام ============ -->
@@ -189,10 +222,10 @@
 
       <div class="story__media">
         <figure class="story__img story__img--a" data-parallax="0.12">
-          <img src="img-f-margherita.jpg" alt="بيتزا مارغريتا نابولي طالعة من الفرن" loading="lazy">
+          <img src="s-a.webp" alt="بيتزا مارغريتا نابولي من فوق" loading="lazy">
         </figure>
         <figure class="story__img story__img--b" data-parallax="-0.06">
-          <img src="img-n-hero.webp" alt="بيتزا نابولي على لوح خشب" loading="lazy">
+          <img src="s-b.webp" alt="بيتزا جوه فرن الحطب" loading="lazy">
         </figure>
         <div class="story__badge" data-rotate>
           <svg viewBox="0 0 120 120" aria-hidden="true">
@@ -208,8 +241,14 @@
   <!-- ============ 04 الفرن — سيكشن مثبّت ============ -->
   <section class="build" id="build">
     <div class="build__pin">
-      <canvas id="buildCanvas" class="build__canvas"></canvas>
-      <img class="build__photo" id="buildPhoto" src="img-n-hero.webp" alt="" aria-hidden="true">
+      <div class="mkstack" id="mkStack" aria-hidden="true">
+        <div class="mkstack__layer" data-layer="dough" style="background-image:url('mk-dough.webp')"></div>
+        <div class="mkstack__layer" data-layer="sauce" style="background-image:url('mk-sauce.webp')"></div>
+        <div class="mkstack__layer" data-layer="cheese" style="background-image:url('mk-cheese.webp')"></div>
+        <div class="mkstack__layer" data-layer="top" style="background-image:url('mk-top.webp')"></div>
+        <div class="mkstack__glow"></div>
+      </div>
+      <img class="build__photo" id="buildPhoto" src="mk-top.webp" alt="" aria-hidden="true">
 
       <div class="build__top">
         <span class="label label--light">02 — من العجين للفرن</span>
@@ -260,13 +299,13 @@
     <div class="maker__head">
       <span class="label" data-reveal>03 — جرّب بإيدك</span>
       <h2 class="h2" data-split>اعمل بيتزاك قبل ما تطلبها</h2>
-      <p class="maker__hint" data-reveal>دوس على الإضافات، ولف البيتزا بالسحب. السعر بيتحرك معاك.</p>
+      <p class="maker__hint" data-reveal>دوس على الإضافات، والسعر بيتحرك معاك.</p>
     </div>
 
     <div class="maker__stage">
       <div class="maker__viewport">
-        <canvas id="makerCanvas"></canvas>
-        <div class="maker__badge">اسحب<br>ولف</div>
+        <img class="maker__photo" src="mk-top.webp" alt="بيتزا نابولي" loading="lazy">
+        <div class="maker__badge">شكل<br>تقريبي</div>
       </div>
 
       <aside class="maker__panel">
@@ -430,10 +469,10 @@
 
     <div class="crowd__media">
       <figure class="crowd__img crowd__img--1" data-parallax="0.08">
-        <img src="img-m-box.jpg" alt="بيتزا فورنو في علبتها" loading="lazy">
+        <img src="c-1.webp" alt="بيتزا مارغريتا بالقشرة المنتفخة" loading="lazy">
       </figure>
       <figure class="crowd__img crowd__img--2" data-parallax="-0.05">
-        <img src="img-l-slice.jpg" alt="جبنة بتتسحب من شريحة بيتزا" loading="lazy">
+        <img src="c-2.webp" alt="لهب جوه فرن الحطب" loading="lazy">
       </figure>
       <a class="crowd__link" href="https://www.facebook.com/profile.php?id=61585912312217" target="_blank" rel="noopener" data-cursor="link">
         <span>شوف الريلز على فيسبوك</span>
@@ -510,6 +549,49 @@
       </div>
     </div>
   </section>
+  <!-- ============ المصادر والتراخيص ============ -->
+  <section class="credits" id="credits">
+    <header class="credits__head">
+      <span class="label">— المصادر</span>
+      <h2 class="h2">كل صورة وكل لقطة في الصفحة دي، ومصدرها</h2>
+      <p class="credits__note">
+        ده مشروع تصميم تجريبي غير رسمي. اللقطات والصور كلها مرخّصة للاستخدام، ومفيش أي مادة ماخوذة من
+        بوستات المطعم من غير إذن. لقطات الفيلم من مطبخ بيتزا مرخّص، مش من مطبخ فورنو.
+      </p>
+    </header>
+
+    <div class="credits__grid">
+      <article class="credits__col">
+        <h3>فيلم الهيرو — فيديو</h3>
+        <p class="credits__lic">Mixkit Stock Video Free License — استخدام تجاري مجاني</p>
+        <ul>
+          <li><span>Experienced baker forming a dough</span><a href="https://mixkit.co/free-stock-video/experienced-baker-forming-a-dough-42466/" target="_blank" rel="noopener">42466</a></li>
+          <li><span>Chef shaping a pizza</span><a href="https://mixkit.co/free-stock-video/chef-shaping-a-pizza-42469/" target="_blank" rel="noopener">42469</a></li>
+          <li><span>Smearing sauce on the pizza</span><a href="https://mixkit.co/free-stock-video/smearing-sauce-on-the-pizza-42474/" target="_blank" rel="noopener">42474</a></li>
+          <li><span>Spreading cheese on a pizza</span><a href="https://mixkit.co/free-stock-video/spreading-cheese-on-a-pizza-42475/" target="_blank" rel="noopener">42475</a></li>
+          <li><span>Putting pepperoni on a pizza</span><a href="https://mixkit.co/free-stock-video/putting-pepperoni-on-a-pizza-42477/" target="_blank" rel="noopener">42477</a></li>
+          <li><span>Cooking pizza in a traditional oven</span><a href="https://mixkit.co/free-stock-video/cooking-pizza-in-a-traditional-oven-32415/" target="_blank" rel="noopener">32415</a></li>
+          <li><span>Pizza while someone takes a slice</span><a href="https://mixkit.co/free-stock-video/pizza-while-someone-takes-a-slice-42487/" target="_blank" rel="noopener">42487</a></li>
+          <li><span>Close-up shot of a pepperoni pizza</span><a href="https://mixkit.co/free-stock-video/close-up-shot-of-a-pepperoni-pizza-44001/" target="_blank" rel="noopener">44001</a></li>
+        </ul>
+      </article>
+
+      <article class="credits__col">
+        <h3>صور الصفحة — ويكيميديا كومنز</h3>
+        <p class="credits__lic">بترخيص CC0 / ملكية عامة / CC BY / CC BY-SA</p>
+        <ul>
+          <li><span>Pizza dough — ملكية عامة (CC0)</span><a href="https://commons.wikimedia.org/wiki/File:Pizza_dough.jpg" target="_blank" rel="noopener">Commons</a></li>
+          <li><span>Pizza marinara — Peter Van den Bossche، CC BY-SA 2.0</span><a href="https://commons.wikimedia.org/wiki/File:Pizza_marinara.jpg" target="_blank" rel="noopener">Commons</a></li>
+          <li><span>Punch Neapolitan Pizza Margherita — Punch Pizza، CC BY 2.0</span><a href="https://commons.wikimedia.org/wiki/File:Punch_Neapolitan_Pizza_Margherita.jpg" target="_blank" rel="noopener">Commons</a></li>
+          <li><span>Pizza Napoletana — Thomas، CC BY 2.0</span><a href="https://commons.wikimedia.org/wiki/File:Pizza_Napoletana_(33247617972).jpg" target="_blank" rel="noopener">Commons</a></li>
+          <li><span>Il Pizzaiuolo — Julie Anne Workman، ملكية عامة</span><a href="https://commons.wikimedia.org/wiki/File:Il_Pizzaiuolo.jpg" target="_blank" rel="noopener">Commons</a></li>
+          <li><span>Wood fire brick oven — Basheer Tome، CC</span><a href="https://commons.wikimedia.org/wiki/File:Wood_fire_brick_oven_for_baking_pizza.jpg" target="_blank" rel="noopener">Commons</a></li>
+          <li><span>Pepperoni pizza — Jon Sullivan (PD Photo.org)، ملكية عامة</span><a href="https://commons.wikimedia.org/wiki/File:Pepperoni_pizza.jpg" target="_blank" rel="noopener">Commons</a></li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
 </main>
 
 <!-- ============ الفوتر ============ -->
@@ -562,6 +644,7 @@
 <script src="lenis-lib.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js"></script>
 <script src="pizza3d.js"></script>
+<script src="film.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
