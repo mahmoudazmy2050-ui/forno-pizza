@@ -277,6 +277,7 @@
         photo.style.transform = 'rotate(' + (p * 20) + 'deg) scale(' + (0.94 + f * 0.06) + ')';
       }
       if (build) build.setProgress(p);
+      if (window.FORNO_FILM) window.FORNO_FILM.build(p);
       if (railFill) railFill.style.width = (p * 100) + '%';
       const idx = Math.min(steps.length - 1, Math.floor(p * steps.length + .0001));
       if (idx !== current) {
