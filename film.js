@@ -41,8 +41,8 @@
   function pad(n) { return (n < 10 ? '0' : '') + n; }
 
   /* اختيار نسخة الفيديو حسب المقاس: نسخة رأسية خفيفة للموبايل */
-  var mqMobile = window.matchMedia('(max-width: 820px)');
-  function filmSrc() { return mqMobile.matches ? 'film-m.mp4' : 'film-d.mp4'; }
+  var mqMobile = window.matchMedia('(max-width: 600px)');
+  function filmSrc() { return mqMobile.matches ? 'film-t.mp4' : 'film-d.mp4'; }
   function filmPoster() { return mqMobile.matches ? 'film-poster-m.webp' : 'film-poster.webp'; }
   if (video) {
     if (video.getAttribute('src') !== filmSrc()) {
@@ -171,6 +171,46 @@
   if (reduce) {
     if (capEl) capEl.style.opacity = '0';
     if (video) { try { video.currentTime = 0.1; } catch (e) {} }
+  } else if (mqMobile.matches) {
+    /* الموبايل: الفيلم بيلعب لوحده في لوب من أول ما الصفحة تفتح — مفيش سكرول سكراب */
+    if (capEl) capEl.style.opacity = '1';
+    if (heroContent) { heroContent.style.opacity = '1'; heroContent.style.transform = 'none'; }
+    if (scrollCue) scrollCue.style.opacity = '1';
+    var startPlay = function () {
+      if (!video) return;
+      video.muted = true;
+      video.loop = true;
+      video.autoplay = true;
+      video.setAttribute('muted', '');
+      video.setAttribute('playsinline', '');
+      video.setAttribute('webkit-playsinline', '');
+      var pr = video.play();
+      if (pr && pr.catch) pr.catch(function () {});
+    };
+    startPlay();
+    video.addEventListener('loadeddata', startPlay);
+    document.addEventListener('visibilitychange', function () { if (!document.hidden) startPlay(); });
+    window.addEventListener('touchstart', startPlay, { passive: true });
+    var hud = function () {
+      if (video && !video.paused) {
+        var t = video.currentTime || 0;
+        var pp = clamp(t / duration, 0, 1);
+        var ii = 0;
+        for (var k = 0; k < beats.length; k++) if (t >= beats[k].at - 0.01) ii = k;
+        if (ii !== lastIdx) {
+          lastIdx = ii;
+          var bb = beats[ii];
+          if (capB) capB.textContent = bb.t;
+          if (capS) capS.textContent = bb.s;
+          if (numEl) numEl.textContent = toAr(ii + 1);
+          if (capEl) { capEl.classList.remove('is-in'); void capEl.offsetWidth; capEl.classList.add('is-in'); }
+        }
+        if (tcEl) tcEl.textContent = '00:' + pad(Math.round(t));
+        if (barEl) barEl.style.width = (pp * 100).toFixed(2) + '%';
+      }
+      requestAnimationFrame(hud);
+    };
+    requestAnimationFrame(hud);
   } else {
     window.addEventListener('scroll', measure, { passive: true });
     window.addEventListener('resize', function () { measure(); kick(); });
