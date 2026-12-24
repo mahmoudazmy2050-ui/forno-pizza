@@ -144,17 +144,18 @@
 
     document.body.classList.add('is-locked');
     const state = { v: 0 };
+    const small = window.matchMedia('(max-width:820px)').matches;
     const tl = gsap.timeline({ onComplete: finish });
     tl.to(state, {
-      v: 100, duration: 1.5, ease: 'power2.inOut',
+      v: 100, duration: small ? .8 : 1.2, ease: 'power2.inOut',
       onUpdate: () => {
         if (countEl) countEl.textContent = Math.round(state.v);
         if (bar) bar.style.width = state.v + '%';
       }
     })
-      .to('.loader__word', { y: -18, opacity: 0, duration: .5, ease: 'power2.in' }, '-=.2')
-      .to('.loader__sub, .loader__bar, .loader__count', { opacity: 0, duration: .35 }, '<')
-      .to(curtain, { yPercent: -100, duration: 1, ease: 'expo.inOut' }, '-=.15')
+      .to('.loader__word', { y: -18, opacity: 0, duration: .45, ease: 'power2.in' }, '-=.15')
+      .to('.loader__sub, .loader__bar, .loader__count', { opacity: 0, duration: .3 }, '<')
+      .to(curtain, { yPercent: -100, duration: small ? .8 : 1, ease: 'expo.inOut' }, '-=.1')
       .set(loader, { display: 'none' });
   }
 
@@ -505,7 +506,8 @@
         const target = document.querySelector(id);
         if (!target) return;
         e.preventDefault();
-        const y = target.getBoundingClientRect().top + window.scrollY - 10;
+        const navH = nav ? nav.getBoundingClientRect().height : 0;
+        const y = target.getBoundingClientRect().top + window.scrollY - (navH > 0 ? navH + 8 : 10);
         if (lenis) lenis.scrollTo(y, { duration: 1.4 });
         else window.scrollTo({ top: y, behavior: 'smooth' });
       });

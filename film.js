@@ -40,6 +40,23 @@
   function toAr(n) { return String(n).replace(/\d/g, function (d) { return arDigits[+d]; }); }
   function pad(n) { return (n < 10 ? '0' : '') + n; }
 
+  /* اختيار نسخة الفيديو حسب المقاس: نسخة رأسية خفيفة للموبايل */
+  var mqMobile = window.matchMedia('(max-width: 820px)');
+  function filmSrc() { return mqMobile.matches ? 'film-m.mp4' : 'film-d.mp4'; }
+  function filmPoster() { return mqMobile.matches ? 'film-poster-m.webp' : 'film-poster.webp'; }
+  if (video) {
+    if (video.getAttribute('src') !== filmSrc()) {
+      video.setAttribute('src', filmSrc());
+      try { video.load(); } catch (e) {}
+    }
+    mqMobile.addEventListener && mqMobile.addEventListener('change', function () {
+      video.setAttribute('src', filmSrc());
+      ready = false;
+      lastSeek = -99;
+      try { video.load(); } catch (e) {}
+    });
+  }
+
   var duration = 16.6;   // بيتحدّث من الميتاداتا
   var ready = false;
   if (video && video.readyState >= 1) {
@@ -52,7 +69,20 @@
       ready = true;
       try { video.pause(); } catch (e) {}
     });
-    video.addEventListener('error', function () { ready = false; });
+    video.addEventListener('seeked', function () {
+      if (video.readyState >= 2 && stage) stage.classList.add('is-live');
+    });
+    video.addEventListener('error', function () {
+      ready = false;
+      if (stage) stage.classList.remove('is-live');
+      // لو الفيديو مش قادر يشتغل: صورة ثابتة بحركة بطيئة بدل شاشة سودة
+      if (film) film.classList.add('is-fallback');
+    });
+    video.addEventListener('loadeddata', function () {
+      if (film) film.classList.remove('is-fallback');
+      lastSeek = -99;
+      try { render(cur); } catch (e) {}
+    });
     // iOS: لازم تفاعل مرة واحدة قبل السيك
     var unlock = function () {
       if (!video) return;
@@ -83,12 +113,21 @@
     try { video.currentTime = t; } catch (e) {}
   }
 
+  /* الموبايل: الفيلم يبدأ بالبيتزا الجاهزة (كولد أوبن) وبعدين يرجع للعجين */
+  var COLD = 0.12;
+  function timeFor(p) {
+    p = clamp(p, 0, 1);
+    if (!mqMobile.matches) return p * (duration - 0.05);
+    var tail = 2.2;
+    var makeEnd = duration - tail;
+    if (p < COLD) return makeEnd + (p / COLD) * tail;
+    return ((p - COLD) / (1 - COLD)) * makeEnd;
+  }
+
   function render(p) {
     // الفيديو
-    seek(clamp(p, 0, 1) * (duration - 0.05));
-
-    // المشهد الحالي
-    var tsec = p * duration;
+    var tsec = timeFor(p);
+    seek(clamp(tsec, 0, duration - 0.05));
     var idx = 0;
     for (var i = 0; i < beats.length; i++) if (tsec >= beats[i].at - 0.01) idx = i;
     if (idx !== lastIdx) {
@@ -111,7 +150,7 @@
       heroContent.style.pointerEvents = hf > 0.5 ? 'auto' : 'none';
     }
     if (scrollCue) scrollCue.style.opacity = hf.toFixed(3);
-    if (capEl) capEl.style.opacity = (1 - hf).toFixed(3);
+    if (capEl) capEl.style.opacity = (p > .86 ? 0 : (1 - hf)).toFixed(3);
     if (endEl) endEl.classList.toggle('is-on', p > 0.86);
   }
 
@@ -143,6 +182,22 @@
      سكشن «من العجين للفرن» — طبقات صور حقيقية بتتبني
      ------------------------------------------------------- */
   var stack = document.getElementById('mkStack');
+  if (stack) {
+    var bgLayers = stack.querySelectorAll('[data-bg]');
+    var loadBgs = function () {
+      Array.prototype.forEach.call(bgLayers, function (l) {
+        if (!l.style.backgroundImage) l.style.backgroundImage = "url('" + l.getAttribute('data-bg') + "')";
+      });
+    };
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (entries) {
+        for (var i = 0; i < entries.length; i++) {
+          if (entries[i].isIntersecting) { loadBgs(); io.disconnect(); break; }
+        }
+      }, { rootMargin: '600px 0px' });
+      io.observe(stack);
+    } else { loadBgs(); }
+  }
   var layers = stack ? {
     dough: stack.querySelector('[data-layer="dough"]'),
     sauce: stack.querySelector('[data-layer="sauce"]'),
@@ -154,7 +209,7 @@
     if (!layers) return;
     var q = clamp(p, 0, 1);
     var d = smooth(0.02, 0.26, q);
-    layers.dough.style.opacity = d.toFixed(3);
+    layers.dough.style.opacity = (0.55 + 0.45 * d).toFixed(3);
     layers.dough.style.transform = 'scale(' + (0.62 + 0.38 * d).toFixed(4) + ') rotate(' + (-8 + 8 * d).toFixed(2) + 'deg)';
 
     var s = smooth(0.20, 0.46, q);

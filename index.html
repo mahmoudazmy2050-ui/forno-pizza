@@ -39,6 +39,7 @@
     <svg viewBox="0 0 120 34" class="nav__mark" aria-hidden="true">
       <text x="0" y="26" class="nav__mark-text">FORNO</text>
     </svg>
+    <span class="nav__word" aria-hidden="true">FORNO</span>
     <span class="nav__logo-ar">فورنو بيتزا</span>
   </a>
 
@@ -85,8 +86,8 @@
    <div class="hero__film" id="heroFilm">
 
     <div class="film__stage" id="filmStage">
-      <video id="filmVideo" class="film__video" src="film.mp4" poster="film-poster.webp"
-             muted playsinline preload="auto" disablepictureinpicture aria-hidden="true"></video>
+      <video id="filmVideo" class="film__video"
+             muted playsinline webkit-playsinline preload="auto" disablepictureinpicture aria-hidden="true"></video>
     </div>
 
     <div class="film__scrim" aria-hidden="true"></div>
@@ -242,13 +243,13 @@
   <section class="build" id="build">
     <div class="build__pin">
       <div class="mkstack" id="mkStack" aria-hidden="true">
-        <div class="mkstack__layer" data-layer="dough" style="background-image:url('mk-dough.webp')"></div>
-        <div class="mkstack__layer" data-layer="sauce" style="background-image:url('mk-sauce.webp')"></div>
-        <div class="mkstack__layer" data-layer="cheese" style="background-image:url('mk-cheese.webp')"></div>
-        <div class="mkstack__layer" data-layer="top" style="background-image:url('mk-top.webp')"></div>
+        <div class="mkstack__layer" data-layer="dough" data-bg="mk-dough.webp"></div>
+        <div class="mkstack__layer" data-layer="sauce" data-bg="mk-sauce.webp"></div>
+        <div class="mkstack__layer" data-layer="cheese" data-bg="mk-cheese.webp"></div>
+        <div class="mkstack__layer" data-layer="top" data-bg="mk-top.webp"></div>
         <div class="mkstack__glow"></div>
       </div>
-      <img class="build__photo" id="buildPhoto" src="mk-top.webp" alt="" aria-hidden="true">
+      <img class="build__photo" id="buildPhoto" src="mk-top.webp" alt="" aria-hidden="true" loading="lazy" decoding="async">
 
       <div class="build__top">
         <span class="label label--light">02 — من العجين للفرن</span>
@@ -447,15 +448,15 @@
 
     <div class="crowd__quotes">
       <blockquote class="quote" data-reveal>
-        <p>«كل دول ايرو غاروا عشان الخواجة توب»</p>
+        <p>«كل دول ايرو غاروا عشان الخواجة توب&nbsp;»</p>
         <cite>ريل على صفحة فورنو · ٤.٥ ألف تفاعل</cite>
       </blockquote>
       <blockquote class="quote" data-reveal>
-        <p>«مينفعش يفوتك أحلى بيتزا نابولي في مصر»</p>
+        <p>«مينفعش يفوتك أحلى بيتزا نابولي في مصر&nbsp;»</p>
         <cite>ريل على صفحة فورنو</cite>
       </blockquote>
       <blockquote class="quote" data-reveal>
-        <p>«مستنيينكم تيجوا تجربوا جديد فورنو بيتزا»</p>
+        <p>«مستنيينكم تيجوا تجربوا جديد فورنو بيتزا&nbsp;»</p>
         <cite>كابشن من الصفحة</cite>
       </blockquote>
     </div>
