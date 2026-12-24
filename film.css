@@ -405,3 +405,8 @@
 }
 @keyframes posterDrift{from{transform:scale(1.02)}to{transform:scale(1.14) translateY(-2%)}}
 
+
+/* الموبايل الحقيقي (نفس بريك بوينت فيلم الهيرو): الهيرو شاشة واحدة لأن الفيديو أوتوبلاي */
+@media (max-width:600px){
+  .hero--film{height:100svh;min-height:620px;}
+}
