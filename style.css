@@ -739,9 +739,13 @@ body.has-cursor .cursor{opacity:1}
   .maker__viewport{border-radius:20px;}
   .maker__badge{width:58px;height:58px;font-size:9px;bottom:12px;right:12px;}
   .maker__panel{gap:18px;}
-  .maker__price{padding-bottom:12px;}
-  .maker__price b{font-size:42px;gap:5px;white-space:nowrap;flex:0 0 auto;}
-  .maker__price b span{flex:0 0 auto;}
+  .maker__price{display:block;text-align:right;padding-bottom:12px;}
+  .maker__price > span{display:block;font-size:12px;letter-spacing:.04em;}
+  .maker__price b{
+    display:flex;align-items:baseline;justify-content:flex-start;gap:6px;
+    margin-top:6px;font-size:clamp(34px,10.5vw,44px);white-space:nowrap;max-width:100%;
+  }
+  .maker__price b span{flex:0 0 auto;direction:ltr;unicode-bidi:isolate;}
   .maker__price small{font-size:12.5px;line-height:1;padding-bottom:.3em;}
   .maker__toppings{grid-template-columns:1fr 1fr;gap:9px;}
   .chip{padding:12px 11px;font-size:13px;min-height:48px;gap:8px;}
@@ -816,3 +820,32 @@ body.has-cursor .cursor{opacity:1}
 }
 
 @media (max-width:820px){html,body{overflow-x:clip;}}
+
+/* ---------- سكشن الفرن على الموبايل: تدفق عادي، مفيش تثبيت ولا فراغ أسود ---------- */
+@media (max-width:820px){
+  .build{height:auto!important;background:linear-gradient(180deg,#0a0806,#120a07 50%,#0a0806);}
+  .build__pin{
+    position:static!important;height:auto!important;min-height:0!important;
+    display:block!important;overflow:visible!important;padding:56px 20px 48px!important;
+  }
+  .build__canvas,.mkstack,.build__photo,.build__rail{display:none!important;}
+  .build__top{position:static;margin:0 0 26px;padding:0;}
+  .build__copy{position:static!important;display:block;min-height:0;max-width:none;margin:0;width:100%;}
+  .build__step{
+    opacity:1!important;transform:none!important;pointer-events:auto;
+    margin:0 0 30px;padding:0 0 30px;border-bottom:1px solid rgba(246,234,216,.09);
+  }
+  .build__step:last-child{border-bottom:0;margin-bottom:0;padding-bottom:0;}
+  .build__step::before{
+    content:"";display:block;aspect-ratio:1/1;width:min(100%,300px);margin:0 auto 18px;
+    border-radius:50%;background-color:#100a07;background-size:cover;background-position:center;
+  }
+  .build__step[data-step="0"]::before{background-image:url("mk-dough.webp");}
+  .build__step[data-step="1"]::before{background-image:url("mk-sauce.webp");}
+  .build__step[data-step="2"]::before{background-image:url("mk-top.webp");}
+  .build__step[data-step="3"]::before{background-image:url("c-2.webp");}
+  .build__step[data-step="4"]::before{background-image:url("film-poster-m.webp");}
+  .build__step h3{font-size:36px;margin-top:2px;}
+  .build__step p{font-size:15.5px;line-height:1.85;margin-top:10px;max-width:none;}
+  .build__step-no{margin-bottom:12px;}
+}

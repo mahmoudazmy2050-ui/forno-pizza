@@ -251,6 +251,11 @@
     const pin = $('.build__pin');
     if (!section || !pin) return;
     const steps = $$('.build__step');
+    // على الموبايل السكشن تدفق عادي: مفيش تثبيت ولا سكرول طويل
+    if (window.matchMedia('(max-width:820px)').matches) {
+      steps.forEach((s) => s.classList.add('is-active'));
+      return;
+    }
     const dots = $$('.build__rail-dot');
     const railFill = $('.build__rail-fill');
     const tempEl = $('#tempVal');
